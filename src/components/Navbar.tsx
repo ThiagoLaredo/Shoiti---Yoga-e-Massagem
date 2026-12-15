@@ -37,18 +37,24 @@ export function Navbar({onBookClick}: NavbarProps) {
           />
         </a>
 
-        {/* Zone 2: 5 concise single-line text links */}
+        {/* Zone 2: 5 concise single-line text links with brand dry-brush texture hover */}
         <nav
           aria-label="Navegação principal"
-          className="hidden md:flex items-center gap-7 text-[14px] font-medium text-[#454C44]"
+          className="hidden md:flex items-center gap-5 text-[14px] font-medium text-[#454C44]"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:text-[#171A17] hover:border-[#171A17] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171A17] rounded-sm"
+              className="group relative inline-flex items-center justify-center whitespace-nowrap shrink-0 px-2.5 py-1.5 hover:text-[#171A17] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171A17] rounded-sm"
             >
-              {item.label}
+              <img
+                src={AOY_ASSETS.texturaPreto1}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[135%] max-w-none h-7 object-contain opacity-0 scale-90 group-hover:opacity-[0.14] group-hover:scale-100 group-focus-visible:opacity-[0.14] group-focus-visible:scale-100 transition-all duration-200"
+              />
+              <span className="relative z-10">{item.label}</span>
             </a>
           ))}
         </nav>

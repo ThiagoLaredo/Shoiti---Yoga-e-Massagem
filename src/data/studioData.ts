@@ -292,9 +292,9 @@ export const STUDIO_CONTACT = {
   brand: 'AOY — Art of Yoga',
   practitioner: 'Shoiti',
   email: 'contato@aoy.art.br',
+  whatsappLabel: '+55 14 98130-0156',
+  whatsappUrl: 'https://wa.me/5514981300156',
   instagram: '@shoiti.artofyoga',
   instagramUrl: 'https://instagram.com/shoiti.artofyoga',
-  onlineNote: 'Yoga & Movimento: aulas particulares 100% online (1:1)',
-  massageNote: 'Massagem (Thai & Lomi Lomi): atendimento presencial sob consulta',
   hours: 'Segunda a Sábado · Sob agendamento',
 };
