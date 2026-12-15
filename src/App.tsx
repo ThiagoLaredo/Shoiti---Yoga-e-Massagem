@@ -48,7 +48,7 @@ export default function App() {
           <div className="max-w-[1200px] mx-auto grid grid-cols-2 lg:grid-cols-4 border-b border-[#D5DDD0] divide-y lg:divide-y-0 lg:divide-x divide-[#D5DDD0]">
             {HERO_FACTS.map((fact) => (
               <div key={fact.value} className="py-6 px-4 sm:px-6 first:pl-0">
-                <p className="font-display text-2xl sm:text-3xl font-normal text-[#171A17] tabular-nums">
+                <p className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-[#171A17] tabular-nums">
                   {fact.value}
                 </p>
                 <p className="mt-1 text-xs text-[#565E55]">{fact.label}</p>

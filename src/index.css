@@ -1,7 +1,101 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Codec Warm Trial";
+  src: url("/fonts/codec/CodecWarm-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-FFFF;
+}
+
+@font-face {
+  font-family: "Codec Warm Trial";
+  src: url("/fonts/codec/CodecWarm-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-FFFF;
+}
+
+@font-face {
+  font-family: "Codec Warm Trial";
+  src: url("/fonts/codec/CodecWarm-RegularItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-FFFF;
+}
+
+@font-face {
+  font-family: "Codec Warm Trial";
+  src: url("/fonts/codec/CodecWarm-News.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-FFFF;
+}
+
+@font-face {
+  font-family: "Codec Warm Trial";
+  src: url("/fonts/codec/CodecWarm-Bold.ttf") format("truetype");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-FFFF;
+}
+
+@font-face {
+  font-family: "Codec Warm Trial";
+  src: url("/fonts/codec/CodecWarm-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-002F, U+003A-FFFF;
+}
+
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend/Lexend-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend/Lexend-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend/Lexend-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend/Lexend-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend/Lexend-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-display: "Codec Warm Trial", "Outfit", system-ui, -apple-system, sans-serif;
+  --font-display: "Codec Warm Trial", "Lexend", system-ui, -apple-system, sans-serif;
   --font-sans: "Lexend", system-ui, -apple-system, sans-serif;
 
   --color-aoy-canvas: #EBF0E8;
@@ -23,6 +117,7 @@
   h1,
   h2,
   h3,
+  h4,
   .font-display {
     font-family: var(--font-display);
   }
