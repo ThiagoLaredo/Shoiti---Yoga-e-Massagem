@@ -72,6 +72,8 @@ export const AOY_ASSETS = {
   yogaGeometricTwist: '/images/210214_DEMAX_0679.webp',
   yogaSymmetryFloor: '/images/210214_DEMAX_0752.webp',
   yogaStairsBW: '/images/IMG_0073.webp',
+  contactWarriorBg: '/images/210214_DEMAX_0505.webp',
+  contactWarriorCutout: '/images/contact-cutout.webp',
 };
 
 export const CONCEPT_GALLERY: ConceptPhoto[] = [
@@ -107,9 +109,9 @@ export const CONCEPT_GALLERY: ConceptPhoto[] = [
 
 export const HERO_FACTS = [
   {value: '100% online', label: 'Aulas particulares de yoga'},
-  {value: 'Equilíbrio', label: 'Posturas sobre as mãos'},
+  {value: '+8 anos', label: 'De prática e ensino de Yoga'},
+  {value: '+350', label: 'Alunos e clientes atendidos'},
   {value: 'Presencial', label: 'Thai Massagem & Lomi Lomi'},
-  {value: '1h20', label: 'Sessão de massagem'},
 ];
 
 export const ENSO_PILLARS = [
@@ -131,9 +133,9 @@ export const CREDENTIALS = [
     detail: 'Atendimento presencial unindo espaço articular e fluxo em ondas.',
   },
   {
-    period: 'AOY',
-    title: 'Ensō · Expressão do momento',
-    detail: 'Presença e técnica para o corpo se mover e soltar.',
+    period: 'Certificações',
+    title: 'Yoga: Vinyasa, Oss, Budokon e Yin\nAnimal Flow Level 1',
+    detail: '',
   },
 ];
 
@@ -257,6 +259,30 @@ export const TESTIMONIALS: TestimonialItem[] = [
     modality: 'Yoga Online Particular',
     quote:
       'Sem estúdio nem deslocamento: em 60 minutos ao vivo consigo evoluir no movimento e respirar melhor no meio da rotina.',
+  },
+  {
+    id: 'dep-4',
+    name: 'Rafael Azevedo',
+    city: 'Rio de Janeiro',
+    modality: 'Yoga Online Particular',
+    quote:
+      'Sempre achei parada de mãos distante da minha realidade. Com a progressão particular e ajustes ao vivo, ganhei força real e constância na prática em casa.',
+  },
+  {
+    id: 'dep-5',
+    name: 'Mariana Costa',
+    city: 'Florianópolis',
+    modality: 'Lomi Lomi',
+    quote:
+      'O ritmo contínuo das ondas na Lomi Lomi foi desarmando tensões que eu carregava há meses nos ombros e nas costas. Saí com o corpo leve e presente.',
+  },
+  {
+    id: 'dep-6',
+    name: 'Beatriz Nogueira',
+    city: 'Belo Horizonte',
+    modality: 'Thai Massagem',
+    quote:
+      'Os alongamentos passivos e a descompressão na Thai Massagem devolveram amplitude ao meu quadril sem esforço nenhum. É realmente um descanso profundo em movimento.',
   },
 ];
 

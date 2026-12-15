@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useState} from 'react';
 import {AlertCircle, Calendar, Check, Clock, Download, Trash2} from 'lucide-react';
 import {
+  AOY_ASSETS,
   PRACTICE_FORMATS,
   PracticeFormat,
   STUDIO_CONTACT,
@@ -233,9 +234,22 @@ export function BookingSection({
   return (
     <section
       id="agendamento"
-      className="py-24 px-6 border-t border-[#D5DDD0] bg-[#FFFFFF]"
+      className="relative overflow-hidden py-24 px-6 border-t border-[#D5DDD0] bg-[#FFFFFF]"
     >
-      <div className="max-w-[1200px] mx-auto">
+      <img
+        src={AOY_ASSETS.texturaPreto11}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -top-24 -right-24 w-[760px] sm:w-[1060px] max-w-none -rotate-6 opacity-[0.035]"
+      />
+      <img
+        src={AOY_ASSETS.texturaPreto8}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -bottom-24 -left-24 w-[780px] sm:w-[1080px] max-w-none rotate-6 opacity-[0.035]"
+      />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left column: minimal instructions */}
           <div className="lg:col-span-4 space-y-6">
@@ -399,7 +413,7 @@ export function BookingSection({
                           : 'text-[#454C44] hover:text-[#171A17]'
                       }`}
                     >
-                      Massagem Presencial (Thai &amp; Lomi Lomi)
+                      Massagem Presencial
                     </button>
                   </div>
                 </div>

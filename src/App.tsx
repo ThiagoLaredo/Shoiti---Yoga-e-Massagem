@@ -3,8 +3,10 @@ import {ArrowRight, ArrowUpRight} from 'lucide-react';
 import {Navbar} from './components/Navbar';
 import {ParallaxHero} from './components/ParallaxHero';
 import {BookingSection} from './components/BookingSection';
+import {ConceptGallery} from './components/ConceptGallery';
 import {ContactSection} from './components/ContactSection';
 import {ResilientImage} from './components/ResilientImage';
+import {TestimonialsCarousel} from './components/TestimonialsCarousel';
 import {
   AOY_ASSETS,
   BRAND_PRINCIPLES,
@@ -138,12 +140,21 @@ export default function App() {
                       {cred.period}
                     </span>
                     <div className="sm:col-span-9">
-                      <p className="text-sm font-medium text-[#171A17]">
-                        {cred.title}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#565E55]">
-                        {cred.detail}
-                      </p>
+                      {cred.title.split('\n').map((line, lineIdx) => (
+                        <p
+                          key={line}
+                          className={`text-sm font-medium text-[#171A17] ${
+                            lineIdx > 0 ? 'mt-1' : ''
+                          }`}
+                        >
+                          {line}
+                        </p>
+                      ))}
+                      {cred.detail && (
+                        <p className="mt-1 text-xs leading-relaxed text-[#565E55]">
+                          {cred.detail}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -158,12 +169,18 @@ export default function App() {
           aria-label="Conceito Ensō e ensaio fotográfico"
           className="relative overflow-hidden py-24 px-6 bg-[#171A17] text-[#EBF0E8]"
         >
-          {/* Large sweeping white brushstroke pattern (Manual p. 1 / p. 5) */}
+          {/* Texturas escuras tom sobre tom (Manual p. 12) */}
           <img
             src={AOY_ASSETS.padraoBranco4}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none select-none absolute top-0 right-0 w-[680px] sm:w-[920px] max-w-none opacity-[0.09]"
+            className="pointer-events-none select-none absolute top-0 right-0 w-[680px] sm:w-[960px] max-w-none opacity-[0.06]"
+          />
+          <img
+            src={AOY_ASSETS.padraoBranco7}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -bottom-28 -left-24 w-[820px] sm:w-[1140px] max-w-none opacity-[0.045]"
           />
 
           <div className="relative z-10 max-w-[1200px] mx-auto space-y-16">
@@ -172,18 +189,18 @@ export default function App() {
               <div className="lg:col-span-5 flex flex-col items-center lg:items-start">
                 <div className="relative w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center">
                   <img
-                    src={AOY_ASSETS.sublogoAmarelo}
+                    src={AOY_ASSETS.sublogoVerde}
                     alt="Ensō — símbolo AOY"
                     className="w-full h-full object-contain"
                   />
-                  <span className="font-display text-sm tracking-[0.2em] uppercase text-[#FFBA47] absolute">
+                  <span className="font-display text-sm tracking-[0.2em] uppercase text-[#A29B37] absolute">
                     Ensō
                   </span>
                 </div>
               </div>
 
               <div className="lg:col-span-7 space-y-5">
-                <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#FFBA47]">
+                <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#A29B37]">
                   Expressão do momento
                 </p>
                 <h2 className="font-display text-3xl sm:text-[2.75rem] font-normal leading-[1.12] text-[#EBF0E8] text-balance">
@@ -196,43 +213,33 @@ export default function App() {
               </div>
             </div>
 
-            {/* 4-column Portrait Photography Grid mapped to Ensō pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {CONCEPT_GALLERY.map((photo, index) => (
-                <figure key={photo.id} className="group space-y-3">
-                  <div className="aspect-[2/3] rounded-xl overflow-hidden bg-[#222622] border border-[#2E342E]">
-                    <ResilientImage
-                      src={photo.src}
-                      alt={photo.alt}
-                      fallbackTitle={photo.caption}
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <figcaption className="flex items-baseline justify-between gap-2 px-0.5">
-                    <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#70C3DC]">
-                      0{index + 1} · {photo.pillar}
-                    </span>
-                    <span className="text-xs text-[#C8D0C4]">
-                      {photo.caption}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            {/* 4-column on desktop; 1-per-view horizontal peek slider on mobile */}
+            <ConceptGallery items={CONCEPT_GALLERY} />
           </div>
         </section>
 
-        {/* 4. Práticas + Large-Scale Onda Graphic Canvas */}
+        {/* 4. Práticas — Fundo limpo em branco e cinza (Manual p. 6-7) + Onda sutil tom sobre tom */}
         <section
           id="praticas"
-          className="relative overflow-hidden py-24 px-6 bg-[#EBF0E8]"
+          className="relative overflow-hidden py-24 px-6 bg-[#F4F6F3] border-t border-[#D5DDD0]"
         >
-          {/* Monumental Onda Graphic across the section canvas (readable & sculptural like Brand Manual p. 11) */}
           <img
-            src={AOY_ASSETS.ondaVerde}
+            src={AOY_ASSETS.texturaPreto11}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none select-none absolute -top-12 right-0 w-[620px] sm:w-[940px] max-w-none opacity-35"
+            className="pointer-events-none select-none absolute -top-24 -left-24 w-[780px] sm:w-[1100px] max-w-none rotate-6 opacity-[0.04]"
+          />
+          <img
+            src={AOY_ASSETS.texturaPreto9}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -bottom-24 -right-24 w-[820px] sm:w-[1120px] max-w-none -rotate-6 opacity-[0.04]"
+          />
+          <img
+            src={AOY_ASSETS.ondaBranco}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -top-12 right-0 w-[620px] sm:w-[940px] max-w-none opacity-80"
           />
 
           <div className="relative z-10 max-w-[1200px] mx-auto">
@@ -390,11 +397,30 @@ export default function App() {
           onModalityChange={setBookingModality}
         />
 
-        {/* 6. Depoimentos */}
+        {/* 6. Depoimentos — Padrão limpo branco e cinza (Manual p. 6-7) */}
         <section
           id="depoimentos"
-          className="relative overflow-hidden py-24 px-6 border-t border-[#D5DDD0] bg-[#FFFFFF]"
+          className="relative overflow-hidden py-24 px-6 border-t border-[#D5DDD0] bg-[#F4F6F3] text-[#171A17]"
         >
+          <img
+            src={AOY_ASSETS.texturaPreto11}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -top-28 -left-24 w-[820px] sm:w-[1160px] max-w-none rotate-6 opacity-[0.04]"
+          />
+          <img
+            src={AOY_ASSETS.texturaPreto7}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -bottom-32 -right-20 w-[920px] sm:w-[1280px] max-w-none opacity-[0.045]"
+          />
+          <img
+            src={AOY_ASSETS.padraoBranco7}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute top-10 -right-24 w-[760px] sm:w-[1040px] max-w-none opacity-60"
+          />
+
           <div className="relative z-10 max-w-[1200px] mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div className="max-w-2xl">
@@ -410,35 +436,14 @@ export default function App() {
                 href={STUDIO_CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#171A17] hover:underline underline-offset-4 decoration-[#A29B37] whitespace-nowrap self-start sm:self-end"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#171A17] hover:underline underline-offset-4 decoration-[#171A17] whitespace-nowrap self-start sm:self-end"
               >
                 <span>{STUDIO_CONTACT.instagram}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-              {TESTIMONIALS.map((item) => (
-                <figure
-                  key={item.id}
-                  className="p-8 bg-[#EBF0E8] border border-[#D5DDD0] rounded-xl flex flex-col justify-between"
-                >
-                  <div>
-                    <p className="text-xs text-[#565E55]">{item.modality}</p>
-                    <blockquote className="mt-5 text-[15px] leading-[1.75] text-[#171A17]">
-                      “{item.quote}”
-                    </blockquote>
-                  </div>
-
-                  <figcaption className="mt-8 pt-5 border-t border-[#D5DDD0]">
-                    <p className="text-sm font-medium text-[#171A17]">
-                      {item.name}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#565E55]">{item.city}</p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <TestimonialsCarousel items={TESTIMONIALS} />
           </div>
         </section>
 
