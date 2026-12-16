@@ -117,15 +117,15 @@ export default function App() {
 
                 <div className="mt-6 space-y-4 text-[15px] leading-[1.75] text-[#454C44]">
                   <p>
-                    Te ensino a avançar na prática compartilhando minha paixão
-                    por posturas de equilíbrio sobre as mãos. As aulas de yoga
-                    são exclusivamente online e particulares — sem estúdio físico
-                    — para construir técnica, força e presença no seu ritmo.
+                    Conduzo práticas de yoga para desenvolver mobilidade, força,
+                    respiração e consciência corporal no seu ritmo — em aulas
+                    particulares online (1:1) e em aulas presenciais em grupo.
                   </p>
                   <p>
-                    No presencial, atuo com massagem integrando Thai Massagem e
-                    Lomi Lomi para dissolver retenções e devolver espaço ao
-                    corpo.
+                    Tenho como especialidade arm balances e invertidas, guiando
+                    quem deseja avançar nessas posturas com técnica e segurança.
+                    No presencial, também atuo com massagem integrando Thai
+                    Massagem e Lomi Lomi para devolver espaço ao corpo.
                   </p>
                 </div>
               </div>
@@ -248,42 +248,42 @@ export default function App() {
                 Práticas
               </p>
               <h2 className="mt-3 font-display text-4xl sm:text-[2.75rem] font-normal leading-[1.12] text-[#171A17] text-balance">
-                Yoga online particular e massagem presencial
+                Aulas de yoga e massagem presencial
               </h2>
             </div>
 
             <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              {/* 01. Yoga Particular Online */}
+              {/* 01. Aulas de Yoga (Online 1:1 e Presencial em Grupo) */}
               <article className="lg:col-span-5 bg-[#FFFFFF] border border-[#D5DDD0] rounded-xl overflow-hidden flex flex-col justify-between">
                 <div>
                   <div className="h-80 sm:h-[400px] overflow-hidden bg-[#DFE5DC]">
                     <ResilientImage
                       src={AOY_ASSETS.yogaOutdoor}
-                      alt="Shoiti em postura de equilíbrio e força ao ar livre"
-                      fallbackTitle="Yoga Online"
+                      alt="Shoiti em postura de força e presença ao ar livre"
+                      fallbackTitle="Aulas de Yoga"
                       className="w-full h-full object-cover object-[50%_70%]"
                     />
                   </div>
 
                   <div className="p-8">
                     <span className="text-xs font-medium text-[#565E55]">
-                      01 · 100% Online · Particular 1:1
+                      01 · Online Particular 1:1 · Presencial em Grupo
                     </span>
 
                     <h3 className="mt-4 font-display text-3xl font-normal text-[#171A17]">
-                      Yoga &amp; Movimento Online
+                      Yoga &amp; Movimento
                     </h3>
 
                     <p className="mt-4 text-[15px] leading-[1.7] text-[#454C44]">
-                      Aulas particulares ao vivo, sem estúdio físico. Prática
-                      adaptada ao seu momento com foco em mobilidade, força e
-                      equilíbrio sobre as mãos.
+                      Aulas particulares online ao vivo ou turmas presenciais em
+                      grupo. Prática completa voltada a mobilidade, força e
+                      presença — com especialidade em arm balances e invertidas.
                     </p>
 
                     <ul className="mt-6 pt-6 border-t border-[#D5DDD0] space-y-2 text-sm text-[#454C44]">
-                      <li>· 100% online e individual (1:1)</li>
-                      <li>· Posturas de equilíbrio sobre as mãos</li>
-                      <li>· Ajustes em tempo real no seu ritmo</li>
+                      <li>· Online particular (1:1) e presencial em grupo</li>
+                      <li>· Prática integral adaptada a cada nível</li>
+                      <li>· Especialidade técnica em arm balances e invertidas</li>
                     </ul>
                   </div>
                 </div>
@@ -294,7 +294,7 @@ export default function App() {
                     onClick={() => handleSelectModalityAndScroll('yoga')}
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#171A17] bg-[#FFBA47] hover:bg-[#F2AA32] rounded-md transition-colors duration-150 whitespace-nowrap"
                   >
-                    <span>Agendar Yoga Online</span>
+                    <span>Agendar Aula de Yoga</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -472,7 +472,7 @@ export default function App() {
                 Shoiti · Yoga e Massagem
               </p>
               <p className="mt-1">
-                Yoga Online 1:1 · Thai Massagem &amp; Lomi Lomi
+                Yoga Online &amp; Presencial · Thai Massagem &amp; Lomi Lomi
               </p>
             </div>
           </div>

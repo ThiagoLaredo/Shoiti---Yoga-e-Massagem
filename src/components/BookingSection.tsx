@@ -67,9 +67,11 @@ function downloadICS(booking: ConfirmedBooking) {
     date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
   const location =
-    booking.modality === 'yoga'
-      ? 'Aula Online Particular ao Vivo (1:1)'
-      : 'Atendimento Presencial (Local enviado na confirmação)';
+    booking.formatId === 'yoga-presencial-grupo'
+      ? 'Aula Presencial em Grupo (Local enviado na confirmação)'
+      : booking.modality === 'yoga'
+        ? 'Aula Online Particular ao Vivo (1:1)'
+        : 'Atendimento Presencial (Local enviado na confirmação)';
 
   const icsContent = [
     'BEGIN:VCALENDAR',
@@ -265,11 +267,11 @@ export function BookingSection({
             <div className="pt-4 border-t border-[#D5DDD0] space-y-4 text-sm text-[#454C44]">
               <div className="p-4 rounded-lg bg-[#EBF0E8] border border-[#D5DDD0]">
                 <p className="font-medium text-[#171A17]">
-                  Yoga Online · 1:1
+                  Yoga · Online (1:1) &amp; Grupo
                 </p>
                 <p className="mt-1 text-[13px] leading-relaxed text-[#454C44]">
-                  Aulas particulares ao vivo, sem estúdio. Link enviado após a
-                  confirmação.
+                  Aulas particulares online ao vivo ou turmas presenciais em
+                  grupo. Link ou local enviado após a confirmação.
                 </p>
               </div>
               <div className="p-4 rounded-lg bg-[#EBF0E8] border border-[#D5DDD0]">
@@ -359,9 +361,11 @@ export function BookingSection({
                   <div>
                     <span className="text-xs text-[#565E55]">Formato</span>
                     <p className="mt-1 font-medium text-[#171A17]">
-                      {confirmedBooking.modality === 'yoga'
-                        ? 'Online ao vivo (1:1)'
-                        : 'Presencial · Local confirmado por contato'}
+                      {confirmedBooking.formatId === 'yoga-presencial-grupo'
+                        ? 'Presencial em grupo · Local confirmado por contato'
+                        : confirmedBooking.modality === 'yoga'
+                          ? 'Online ao vivo (1:1)'
+                          : 'Presencial · Local confirmado por contato'}
                     </p>
                   </div>
                 </div>
@@ -402,7 +406,7 @@ export function BookingSection({
                           : 'text-[#454C44] hover:text-[#171A17]'
                       }`}
                     >
-                      Yoga Online Particular (1:1)
+                      Aulas de Yoga
                     </button>
                     <button
                       type="button"

@@ -108,10 +108,10 @@ export const CONCEPT_GALLERY: ConceptPhoto[] = [
 ];
 
 export const HERO_FACTS = [
-  {value: '100% online', label: 'Aulas particulares de yoga'},
+  {value: 'Aulas de Yoga', label: 'Online particular (1:1) e presencial em grupo'},
   {value: '+8 anos', label: 'De prática e ensino de Yoga'},
   {value: '+350', label: 'Alunos e clientes atendidos'},
-  {value: 'Presencial', label: 'Thai Massagem & Lomi Lomi'},
+  {value: 'Massagem', label: 'Thai Massagem & Lomi Lomi presencial'},
 ];
 
 export const ENSO_PILLARS = [
@@ -123,9 +123,10 @@ export const ENSO_PILLARS = [
 
 export const CREDENTIALS = [
   {
-    period: 'Yoga Online',
-    title: 'Equilíbrio sobre as mãos e movimento consciente',
-    detail: 'Aulas particulares ao vivo (1:1), sem estúdio.',
+    period: 'Aulas de Yoga',
+    title: 'Online particular (1:1) e presencial em grupo',
+    detail:
+      'Prática integral de movimento e respiração, com especialidade em arm balances e invertidas.',
   },
   {
     period: 'Massagem',
@@ -182,7 +183,7 @@ export const BRAND_PRINCIPLES = [
     index: '03',
     title: 'Autonomia no Movimento',
     description:
-      'Base técnica de força e equilíbrio sobre as mãos no seu próprio ritmo.',
+      'Prática de mobilidade, força e presença — com especialidade técnica em arm balances e invertidas.',
     sublogo: AOY_ASSETS.sublogoVerde,
   },
 ];
@@ -193,18 +194,27 @@ export const PRACTICE_FORMATS: PracticeFormat[] = [
     modality: 'yoga',
     name: 'Yoga Online Particular — Avulsa',
     duration: '60 min',
-    formatLabel: '100% online ao vivo · 1:1',
+    formatLabel: 'Online ao vivo · 1:1',
     summary:
-      'Prática individual adaptada ao seu corpo, com foco em mobilidade, força e equilíbrio sobre as mãos.',
+      'Aula individual adaptada ao seu momento, unindo mobilidade, força e presença — com opção de foco em arm balances e invertidas.',
   },
   {
     id: 'yoga-ciclo',
     modality: 'yoga',
     name: 'Yoga Online Particular — Acompanhamento',
     duration: '60 min / semana',
-    formatLabel: '100% online ao vivo · Contínuo',
+    formatLabel: 'Online ao vivo · Contínuo',
     summary:
-      'Progressão semanal personalizada para construir base sólida e destravar novas posturas.',
+      'Progressão semanal personalizada para evoluir na prática com consistência, técnica e segurança.',
+  },
+  {
+    id: 'yoga-presencial-grupo',
+    modality: 'yoga',
+    name: 'Yoga Presencial em Grupo',
+    duration: '60 min',
+    formatLabel: 'Presencial · Turma em grupo',
+    summary:
+      'Prática coletiva presencial com fluxo de movimento, respiração e fortalecimento para diferentes níveis.',
   },
   {
     id: 'massagem-thai-lomi',
@@ -256,9 +266,9 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: 'dep-3',
     name: 'Fernanda Lins',
     city: 'Recife',
-    modality: 'Yoga Online Particular',
+    modality: 'Yoga Presencial em Grupo',
     quote:
-      'Sem estúdio nem deslocamento: em 60 minutos ao vivo consigo evoluir no movimento e respirar melhor no meio da rotina.',
+      'A energia da aula presencial em grupo é incrível. O Shoiti conduz o fluxo com clareza para todos os níveis e traz variações seguras quando queremos explorar invertidas.',
   },
   {
     id: 'dep-4',

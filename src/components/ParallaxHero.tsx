@@ -143,8 +143,8 @@ export function ParallaxHero({onBookClick}: ParallaxHeroProps) {
               </h1>
 
               <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[#EBF0E8]/90 max-w-md">
-                Aulas particulares de yoga online (1:1) e atendimento presencial
-                em Thai Massagem &amp; Lomi Lomi.
+                Aulas de yoga online particular (1:1) e presencial em grupo,
+                além de sessões presenciais de Thai Massagem &amp; Lomi Lomi.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-6">
