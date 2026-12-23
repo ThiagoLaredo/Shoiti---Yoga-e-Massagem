@@ -1,12 +1,22 @@
 import {useEffect, useMemo, useState} from 'react';
-import {AlertCircle, Calendar, Check, Clock, Download, Trash2} from 'lucide-react';
+import {
+  AlertCircle,
+  Calendar,
+  Check,
+  Clock,
+  Download,
+  MessageCircle,
+  Trash2,
+} from 'lucide-react';
 import {
   AOY_ASSETS,
+  buildWhatsAppUrl,
   PRACTICE_FORMATS,
   PracticeFormat,
   STUDIO_CONTACT,
   TIME_SLOTS,
 } from '../data/studioData';
+import {trackEvent} from '../lib/analytics';
 
 export interface ConfirmedBooking {
   id: string;
@@ -44,7 +54,10 @@ function getUpcomingDates(count = 10): {iso: string; weekday: string; dayMonth: 
 
   while (days.length < count) {
     if (cursor.getDay() !== 0) {
-      const iso = cursor.toISOString().split('T')[0];
+      const y = cursor.getFullYear();
+      const m = String(cursor.getMonth() + 1).padStart(2, '0');
+      const d = String(cursor.getDate()).padStart(2, '0');
+      const iso = `${y}-${m}-${d}`;
       const weekdayRaw = weekdayFormatter.format(cursor).replace('.', '');
       const weekday = weekdayRaw.charAt(0).toUpperCase() + weekdayRaw.slice(1);
       const dayMonth = dateFormatter.format(cursor).replace('.', '');
@@ -68,10 +81,10 @@ function downloadICS(booking: ConfirmedBooking) {
 
   const location =
     booking.formatId === 'yoga-presencial-grupo'
-      ? 'Aula Presencial em Grupo (Local enviado na confirmação)'
+      ? `${STUDIO_CONTACT.location} — Aula Presencial em Grupo (local enviado na confirmação)`
       : booking.modality === 'yoga'
         ? 'Aula Online Particular ao Vivo (1:1)'
-        : 'Atendimento Presencial (Local enviado na confirmação)';
+        : `${STUDIO_CONTACT.location} — Atendimento Presencial (local enviado na confirmação)`;
 
   const icsContent = [
     'BEGIN:VCALENDAR',
@@ -140,6 +153,7 @@ export function BookingSection({
     if (firstFormat) {
       setSelectedFormatId(firstFormat.id);
     }
+    setErrorMessage('');
   }, [selectedModality]);
 
   useEffect(() => {
@@ -220,10 +234,30 @@ export function BookingSection({
 
     setSavedBookings((prev) => [newBooking, ...prev]);
     setConfirmedBooking(newBooking);
+    trackEvent('booking_request_created', {
+      modality: newBooking.modality,
+      format: newBooking.formatId,
+    });
     setClientName('');
     setClientEmail('');
     setClientPhone('');
     setNotes('');
+  };
+
+  const buildBookingWhatsAppLink = (booking: ConfirmedBooking) => {
+    const parts = [
+      `Olá, Shoiti! Fiz uma pré-reserva pelo site (${booking.id}):`,
+      `• Prática: ${booking.formatName} (${booking.duration})`,
+      `• Data: ${booking.dateLabel} às ${booking.time}`,
+      `• Nome: ${booking.clientName}`,
+      `• E-mail: ${booking.clientEmail}`,
+      `• WhatsApp: ${booking.clientPhone}`,
+    ];
+    if (booking.notes) {
+      parts.push(`• Observação: ${booking.notes}`);
+    }
+    parts.push('Pode confirmar a disponibilidade?');
+    return buildWhatsAppUrl(parts.join('\n'));
   };
 
   const handleCancelSaved = (id: string) => {
@@ -236,18 +270,22 @@ export function BookingSection({
   return (
     <section
       id="agendamento"
-      className="relative overflow-hidden py-24 px-6 border-t border-[#D5DDD0] bg-[#FFFFFF]"
+      className="relative overflow-hidden py-16 sm:py-24 px-6 border-t border-[#D5DDD0] bg-[#FFFFFF]"
     >
       <img
-        src={AOY_ASSETS.texturaPreto11}
+        src={AOY_ASSETS.pinceladaCarimboSecoPreto}
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none select-none absolute -top-24 -right-24 w-[760px] sm:w-[1060px] max-w-none -rotate-6 opacity-[0.035]"
       />
       <img
-        src={AOY_ASSETS.texturaPreto8}
+        src={AOY_ASSETS.pinceladaArcoAbertoPreto}
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none select-none absolute -bottom-24 -left-24 w-[780px] sm:w-[1080px] max-w-none rotate-6 opacity-[0.035]"
       />
 
@@ -265,7 +303,11 @@ export function BookingSection({
             </div>
 
             <div className="pt-4 border-t border-[#D5DDD0] space-y-4 text-sm text-[#454C44]">
-              <div className="p-4 rounded-lg bg-[#EBF0E8] border border-[#D5DDD0]">
+              <div
+                className={`p-4 rounded-lg bg-[#EBF0E8] border border-[#D5DDD0] border-l-4 border-l-[#70C3DC] transition-opacity duration-150 ${
+                  selectedModality === 'yoga' ? 'opacity-100' : 'opacity-75'
+                }`}
+              >
                 <p className="font-medium text-[#171A17]">
                   Yoga · Online (1:1) &amp; Grupo
                 </p>
@@ -274,7 +316,11 @@ export function BookingSection({
                   grupo. Link ou local enviado após a confirmação.
                 </p>
               </div>
-              <div className="p-4 rounded-lg bg-[#EBF0E8] border border-[#D5DDD0]">
+              <div
+                className={`p-4 rounded-lg bg-[#EBF0E8] border border-[#D5DDD0] border-l-4 border-l-[#FFBA47] transition-opacity duration-150 ${
+                  selectedModality === 'massagem' ? 'opacity-100' : 'opacity-75'
+                }`}
+              >
                 <p className="font-medium text-[#171A17]">
                   Massagem Presencial · 1h20
                 </p>
@@ -324,15 +370,21 @@ export function BookingSection({
             {confirmedBooking ? (
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full bg-[#171A17] text-[#FFBA47] flex items-center justify-center shrink-0">
+                  <div
+                    className={`w-10 h-10 rounded-full bg-[#171A17] flex items-center justify-center shrink-0 ${
+                      confirmedBooking.modality === 'yoga'
+                        ? 'text-[#70C3DC]'
+                        : 'text-[#FFBA47]'
+                    }`}
+                  >
                     <Check className="w-5 h-5" />
                   </div>
                   <div>
                     <p className="text-xs font-medium text-[#454C44] tracking-wide">
-                      Reserva confirmada · {confirmedBooking.id}
+                      Pré-reserva registrada · {confirmedBooking.id}
                     </p>
-                    <h3 className="mt-1 font-display text-3xl text-[#171A17]">
-                      Horário reservado para {confirmedBooking.clientName}
+                    <h3 className="mt-1 font-display text-2xl sm:text-3xl text-[#171A17]">
+                      Envie no WhatsApp para confirmar com o Shoiti
                     </h3>
                   </div>
                 </div>
@@ -362,19 +414,39 @@ export function BookingSection({
                     <span className="text-xs text-[#565E55]">Formato</span>
                     <p className="mt-1 font-medium text-[#171A17]">
                       {confirmedBooking.formatId === 'yoga-presencial-grupo'
-                        ? 'Presencial em grupo · Local confirmado por contato'
+                        ? 'Presencial em grupo · Pipa (RN)'
                         : confirmedBooking.modality === 'yoga'
                           ? 'Online ao vivo (1:1)'
-                          : 'Presencial · Local confirmado por contato'}
+                          : 'Presencial · Pipa (RN) / sob consulta'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={buildBookingWhatsAppLink(confirmedBooking)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('whatsapp_click', {
+                        source: 'booking_confirmation',
+                        modality: confirmedBooking.modality,
+                      })
+                    }
+                    className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#171A17] rounded-md transition-colors duration-150 whitespace-nowrap ${
+                      confirmedBooking.modality === 'yoga'
+                        ? 'bg-[#70C3DC] hover:bg-[#5AB2CE]'
+                        : 'bg-[#FFBA47] hover:bg-[#F2AA32]'
+                    }`}
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Confirmar pelo WhatsApp</span>
+                  </a>
+
                   <button
                     type="button"
                     onClick={() => downloadICS(confirmedBooking)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#EBF0E8] bg-[#171A17] hover:bg-[#2B302B] rounded-md transition-colors duration-150 whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#EBF0E8] bg-[#171A17] hover:bg-[#2B302B] rounded-md transition-colors duration-150 whitespace-nowrap"
                   >
                     <Download className="w-4 h-4" />
                     <span>Salvar na agenda (.ics)</span>
@@ -383,7 +455,7 @@ export function BookingSection({
                   <button
                     type="button"
                     onClick={() => setConfirmedBooking(null)}
-                    className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-[#171A17] border border-[#B9C4B3] bg-[#FFFFFF] hover:bg-[#DFE5DC] rounded-md transition-colors duration-150 whitespace-nowrap"
+                    className="inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-[#171A17] border border-[#B9C4B3] bg-[#FFFFFF] hover:bg-[#DFE5DC] rounded-md transition-colors duration-150 whitespace-nowrap"
                   >
                     Agendar outro horário
                   </button>
@@ -402,7 +474,7 @@ export function BookingSection({
                       onClick={() => onModalityChange('yoga')}
                       className={`px-4 py-2.5 text-sm font-medium rounded-md transition-colors duration-150 text-left sm:text-center whitespace-nowrap ${
                         selectedModality === 'yoga'
-                          ? 'bg-[#171A17] text-[#EBF0E8] shadow-xs'
+                          ? 'bg-[#70C3DC] text-[#171A17] shadow-xs'
                           : 'text-[#454C44] hover:text-[#171A17]'
                       }`}
                     >
@@ -413,7 +485,7 @@ export function BookingSection({
                       onClick={() => onModalityChange('massagem')}
                       className={`px-4 py-2.5 text-sm font-medium rounded-md transition-colors duration-150 text-left sm:text-center whitespace-nowrap ${
                         selectedModality === 'massagem'
-                          ? 'bg-[#171A17] text-[#EBF0E8] shadow-xs'
+                          ? 'bg-[#FFBA47] text-[#171A17] shadow-xs'
                           : 'text-[#454C44] hover:text-[#171A17]'
                       }`}
                     >
@@ -443,7 +515,11 @@ export function BookingSection({
                           onClick={() => setSelectedFormatId(format.id)}
                           className={`p-4 rounded-lg border text-left transition-colors duration-150 flex flex-col justify-between ${
                             isActive
-                              ? 'bg-[#FFFFFF] border-[#171A17] ring-1 ring-[#171A17]'
+                              ? `bg-[#FFFFFF] border-[#171A17] border-t-4 ring-1 ring-[#171A17] ${
+                                  selectedModality === 'yoga'
+                                    ? 'border-t-[#70C3DC]'
+                                    : 'border-t-[#FFBA47]'
+                                }`
                               : 'bg-[#FFFFFF]/70 border-[#D5DDD0] hover:border-[#99A693]'
                           }`}
                         >
@@ -473,15 +549,18 @@ export function BookingSection({
                       <Calendar className="w-3.5 h-3.5" />
                       <span>03. Data</span>
                     </label>
-                    <div className="grid grid-cols-5 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                       {availableDates.map((date) => {
                         const isSelected = date.iso === selectedDateISO;
                         return (
                           <button
                             key={date.iso}
                             type="button"
-                            onClick={() => setSelectedDateISO(date.iso)}
-                            className={`py-2.5 px-2 rounded-md border text-center transition-colors duration-150 ${
+                            onClick={() => {
+                              setSelectedDateISO(date.iso);
+                              setErrorMessage('');
+                            }}
+                            className={`py-2.5 px-1.5 sm:px-2 min-h-[54px] rounded-md border text-center transition-colors duration-150 ${
                               isSelected
                                 ? 'bg-[#171A17] text-[#EBF0E8] border-[#171A17]'
                                 : 'bg-[#FFFFFF] text-[#171A17] border-[#D5DDD0] hover:border-[#8E9B88]'
@@ -517,8 +596,11 @@ export function BookingSection({
                             key={slot}
                             type="button"
                             disabled={taken}
-                            onClick={() => setSelectedTime(slot)}
-                            className={`py-2.5 px-3 rounded-md border text-xs font-medium tabular-nums transition-colors duration-150 ${
+                            onClick={() => {
+                              setSelectedTime(slot);
+                              setErrorMessage('');
+                            }}
+                            className={`py-2.5 px-3 min-h-[44px] rounded-md border text-xs font-medium tabular-nums transition-colors duration-150 ${
                               taken
                                 ? 'bg-[#DCE3D7] text-[#788276] border-[#D5DDD0] cursor-not-allowed line-through'
                                 : isSelected
@@ -531,6 +613,12 @@ export function BookingSection({
                         );
                       })}
                     </div>
+                    {!selectedTime && (
+                      <p className="mt-2 text-xs text-[#991B1B]">
+                        Todos os horários desta data já foram pré-reservados.
+                        Escolha outro dia.
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -627,7 +715,11 @@ export function BookingSection({
                   </p>
                   <button
                     type="submit"
-                    className="px-6 py-3 text-sm font-medium text-[#EBF0E8] bg-[#171A17] hover:bg-[#2B302B] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#171A17]"
+                    className={`px-6 py-3 text-sm font-medium text-[#171A17] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                      selectedModality === 'yoga'
+                        ? 'bg-[#70C3DC] hover:bg-[#5AB2CE] focus-visible:ring-[#70C3DC]'
+                        : 'bg-[#FFBA47] hover:bg-[#F2AA32] focus-visible:ring-[#FFBA47]'
+                    }`}
                   >
                     Confirmar agendamento
                   </button>

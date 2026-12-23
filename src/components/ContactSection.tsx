@@ -1,54 +1,104 @@
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
+import type {RefObject} from 'react';
 import {AlertCircle, ArrowUpRight, Check} from 'lucide-react';
-import {motion, useReducedMotion, useScroll, useTransform} from 'motion/react';
-import {AOY_ASSETS, STUDIO_CONTACT} from '../data/studioData';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
+import {AOY_ASSETS, buildWhatsAppUrl, STUDIO_CONTACT} from '../data/studioData';
+import {trackEvent} from '../lib/analytics';
+import {buildEnsoDrawMask} from './EnsoDraw';
+
+function ContactScrollEnso({
+  targetRef,
+  offset,
+}: {
+  targetRef: RefObject<HTMLElement | null>;
+  offset: ['start 85%', 'end end'] | ['start 92%', 'start 22%'];
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const {scrollYProgress} = useScroll({
+    target: targetRef,
+    offset,
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    restDelta: 0.002,
+  });
+  const maskImage = useTransform(smooth, buildEnsoDrawMask);
+
+  return (
+    <motion.img
+      src={AOY_ASSETS.ensoAmarelo}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      style={
+        shouldReduceMotion
+          ? undefined
+          : {
+              maskImage,
+              WebkitMaskImage: maskImage,
+            }
+      }
+      className="pointer-events-none select-none absolute left-[19.17%] top-[15%] w-[51.67%] h-auto object-contain opacity-95 transform-gpu will-change-[mask-image] z-10"
+    />
+  );
+}
 
 export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const mobileStageRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
 
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : true,
+  );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [lastDraft, setLastDraft] = useState('');
 
-  // Desktop parallax: Ensō glides, scales, and rotates into centered alignment as section settles at bottom
-  const {scrollYProgress: desktopProgress} = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end end'],
-  });
-  const desktopEnsoY = useTransform(desktopProgress, [0, 1], ['16%', '0%']);
-  const desktopEnsoScale = useTransform(desktopProgress, [0, 1], [0.84, 1]);
-  const desktopEnsoRotate = useTransform(desktopProgress, [0, 1], [-22, 0]);
-
-  // Mobile parallax: settles into exact alignment while the top 3:2 montage is still in view
-  const {scrollYProgress: mobileProgress} = useScroll({
-    target: mobileStageRef,
-    offset: ['start end', 'start 22%'],
-  });
-  const mobileEnsoY = useTransform(mobileProgress, [0, 1], ['14%', '0%']);
-  const mobileEnsoScale = useTransform(mobileProgress, [0, 1], [0.86, 1]);
-  const mobileEnsoRotate = useTransform(mobileProgress, [0, 1], [-18, 0]);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (event: MediaQueryListEvent) => setIsDesktop(event.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     setError('');
 
-    if (name.trim().length < 2) {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (trimmedName.length < 2) {
       setError('Informe seu nome para envio.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setError('Informe um e-mail válido.');
       return;
     }
-    if (message.trim().length < 8) {
+    if (trimmedMessage.length < 8) {
       setError('Escreva uma breve mensagem com sua dúvida ou objetivo.');
       return;
     }
 
+    setLastDraft(
+      `Olá, Shoiti! Sou ${trimmedName} (${trimmedEmail}).\n${trimmedMessage}`,
+    );
+    trackEvent('contact_form_submitted');
     setSubmitted(true);
     setName('');
     setEmail('');
@@ -70,24 +120,23 @@ export function ContactSection() {
           src={AOY_ASSETS.contactWarriorBg}
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover object-center block z-0"
         />
 
-        <motion.img
-          src={AOY_ASSETS.sublogoAmarelo}
-          alt=""
-          aria-hidden="true"
-          style={
-            shouldReduceMotion
-              ? undefined
-              : {y: mobileEnsoY, scale: mobileEnsoScale, rotate: mobileEnsoRotate}
-          }
-          className="pointer-events-none select-none absolute left-[19.17%] top-[15%] w-[51.67%] h-auto object-contain opacity-95 will-change-transform z-10"
-        />
+        {!isDesktop && (
+          <ContactScrollEnso
+            targetRef={mobileStageRef}
+            offset={['start 92%', 'start 22%']}
+          />
+        )}
 
         <img
           src={AOY_ASSETS.contactWarriorCutout}
           alt="Shoiti em equilíbrio sobre uma perna diante do lago com o círculo Ensō"
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center block z-20"
         />
 
@@ -105,26 +154,25 @@ export function ContactSection() {
             src={AOY_ASSETS.contactWarriorBg}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center block z-0"
           />
 
-          {/* Layer 2: Yellow/Orange Ensō circle with scroll parallax behind Shoiti */}
-          <motion.img
-            src={AOY_ASSETS.sublogoAmarelo}
-            alt=""
-            aria-hidden="true"
-            style={
-              shouldReduceMotion
-                ? undefined
-                : {y: desktopEnsoY, scale: desktopEnsoScale, rotate: desktopEnsoRotate}
-            }
-            className="pointer-events-none select-none absolute left-[19.17%] top-[15%] w-[51.67%] h-auto object-contain opacity-95 will-change-transform z-10"
-          />
+          {/* Layer 2: Yellow/Orange Ensō circle painted clockwise from 0% to 100% on scroll behind Shoiti */}
+          {isDesktop && (
+            <ContactScrollEnso
+              targetRef={sectionRef}
+              offset={['start 85%', 'end end']}
+            />
+          )}
 
           {/* Layer 3: Foreground cutout of Shoiti in Warrior III */}
           <img
             src={AOY_ASSETS.contactWarriorCutout}
             alt="Shoiti em equilíbrio sobre uma perna diante do lago com o círculo Ensō"
+            loading="lazy"
+            decoding="async"
             className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center block z-20"
           />
         </div>
@@ -198,18 +246,30 @@ export function ContactSection() {
                   <Check className="w-4 h-4" />
                 </div>
                 <h3 className="font-display text-2xl text-[#171A17]">
-                  Mensagem enviada
+                  Mensagem pronta
                 </h3>
                 <p className="text-sm text-[#454C44] leading-relaxed max-w-md">
-                  Obrigado pelo contato. Responderei em breve.
+                  Para resposta mais rápida, envie sua mensagem diretamente pelo
+                  WhatsApp.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="px-4 py-2 text-xs font-medium text-[#171A17] border border-[#B9C4B3] hover:bg-[#EBF0E8] rounded-md transition-colors"
-                >
-                  Enviar nova mensagem
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={buildWhatsAppUrl(lastDraft)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#171A17] bg-[#FFBA47] hover:bg-[#F2AA32] rounded-md transition-colors"
+                  >
+                    <span>Enviar no WhatsApp</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="px-4 py-2 text-xs font-medium text-[#171A17] border border-[#B9C4B3] hover:bg-[#EBF0E8] rounded-md transition-colors"
+                  >
+                    Nova mensagem
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-3">

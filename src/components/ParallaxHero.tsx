@@ -4,10 +4,11 @@ import {motion, useReducedMotion, useScroll, useTransform} from 'motion/react';
 import {AOY_ASSETS} from '../data/studioData';
 
 interface ParallaxHeroProps {
-  onBookClick: () => void;
+  onYogaClick: () => void;
+  onMassageClick: () => void;
 }
 
-export function ParallaxHero({onBookClick}: ParallaxHeroProps) {
+export function ParallaxHero({onYogaClick, onMassageClick}: ParallaxHeroProps) {
   const outerRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -65,7 +66,7 @@ export function ParallaxHero({onBookClick}: ParallaxHeroProps) {
     <section
       ref={outerRef}
       aria-label="Apresentação AOY — Shoiti"
-      className="relative bg-[#171A17] text-[#EBF0E8] h-[140svh]"
+      className="relative bg-[#171A17] text-[#EBF0E8] h-[116svh] sm:h-[130svh] lg:h-[140svh]"
     >
       <div
         ref={viewportRef}
@@ -82,6 +83,9 @@ export function ParallaxHero({onBookClick}: ParallaxHeroProps) {
               ref={imgRef}
               src={AOY_ASSETS.heroParallax}
               alt="Shoiti suspenso em lótus sob arquitetura de concreto"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               onLoad={() => {
                 if (viewportRef.current && imgRef.current) {
                   const overflow = Math.max(
@@ -99,9 +103,11 @@ export function ParallaxHero({onBookClick}: ParallaxHeroProps) {
 
             {/* Layer 2: Large Ensō circle behind the foreground person & in front of the background */}
             <motion.img
-              src={AOY_ASSETS.sublogoPreto}
+              src={AOY_ASSETS.ensoPreto}
               alt=""
               aria-hidden="true"
+              loading="eager"
+              decoding="async"
               style={
                 shouldReduceMotion
                   ? undefined
@@ -115,6 +121,9 @@ export function ParallaxHero({onBookClick}: ParallaxHeroProps) {
               src={AOY_ASSETS.heroCutout}
               alt=""
               aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center block z-20"
             />
           </motion.div>
@@ -133,43 +142,54 @@ export function ParallaxHero({onBookClick}: ParallaxHeroProps) {
         {/* Foreground Content */}
         <div className="relative z-30 w-full px-6 pb-10 sm:pb-14">
           <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-5">
-              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#FFBA47]">
-                Shoiti · Yoga e Massagem
+            <div className="lg:col-span-8 space-y-5">
+              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#EBF0E8]/90 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span>Shoiti</span>
+                <span aria-hidden="true" className="text-[#EBF0E8]/40">·</span>
+                <span className="text-[#70C3DC]">Yoga e Movimento</span>
+                <span aria-hidden="true" className="text-[#EBF0E8]/40">·</span>
+                <span className="text-[#FFBA47]">Massagens</span>
               </p>
 
               <h1 className="font-display text-[clamp(2.5rem,4.7vw,4.15rem)] font-normal leading-[1.04] tracking-tight text-[#EBF0E8] text-balance">
-                A liberdade dos movimentos gera amor
+                Liberdade e movimento gera amor
               </h1>
 
-              <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[#EBF0E8]/90 max-w-md">
-                Aulas de yoga online particular (1:1) e presencial em grupo,
-                além de sessões presenciais de Thai Massagem &amp; Lomi Lomi.
+              <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[#EBF0E8]/90 max-w-xl">
+                Práticas de corpo e presença para o seu ritmo: aulas de yoga
+                online particular (1:1) e presencial em grupo — com especialidade
+                em arm balances e invertidas — além de sessões presenciais de
+                Thai Massagem e Lomi Lomi.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-6">
+              <div className="pt-2 flex flex-wrap items-center gap-3.5 sm:gap-4">
                 <a
-                  href="#agendamento"
+                  href="/yoga-e-movimento"
                   onClick={(e) => {
                     e.preventDefault();
-                    onBookClick();
+                    onYogaClick();
                   }}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-medium text-[#171A17] bg-[#FFBA47] hover:bg-[#F2AA32] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#FFBA47]"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-medium text-[#171A17] bg-[#70C3DC] hover:bg-[#5AB2CE] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171A17] focus-visible:ring-[#70C3DC]"
                 >
-                  <span>Agendar</span>
+                  <span>Yoga e Movimento</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
 
                 <a
-                  href="#movimento"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#EBF0E8] hover:text-[#70C3DC] underline underline-offset-4 decoration-[#70C3DC]/70 transition-colors duration-150 whitespace-nowrap"
+                  href="/massagens"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onMassageClick();
+                  }}
+                  className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-medium text-[#171A17] bg-[#FFBA47] hover:bg-[#F2AA32] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171A17] focus-visible:ring-[#FFBA47]"
                 >
-                  <span>Explorar práticas</span>
+                  <span>Massagens</span>
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
 
-            <div className="hidden lg:flex lg:col-span-5 flex-col items-end justify-end text-right">
+            <div className="hidden lg:flex lg:col-span-4 flex-col items-end justify-end text-right">
               <span className="text-xs tracking-[0.16em] uppercase text-[#EBF0E8]/80">
                 AOY · Art of Yoga
               </span>
