@@ -727,7 +727,11 @@ export default function App() {
               </a>
             </div>
 
-            <TestimonialsCarousel items={TESTIMONIALS} />
+            <TestimonialsCarousel
+              items={TESTIMONIALS}
+              scope="mixed"
+              theme="dark"
+            />
           </div>
         </section>
 

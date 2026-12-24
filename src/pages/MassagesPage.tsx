@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import {EnsoDraw} from '../components/EnsoDraw';
 import {ResilientImage} from '../components/ResilientImage';
+import {TestimonialsCarousel} from '../components/TestimonialsCarousel';
 import {
   AOY_ASSETS,
   buildWhatsAppUrl,
@@ -19,6 +20,7 @@ import {
   MASSAGE_VIDEOS,
   MassageVideoSlot,
   STUDIO_CONTACT,
+  TESTIMONIALS,
 } from '../data/studioData';
 import type {AppRoute} from '../lib/seo';
 
@@ -399,7 +401,34 @@ export function MassagesPage({onNavigate, onBookMassage}: MassagesPageProps) {
         </div>
       </section>
 
-      {/* 5. Perguntas Frequentes (FAQ) */}
+      {/* 5. Depoimentos exclusivos de Massagens */}
+      <section
+        id="depoimentos"
+        className="relative overflow-hidden py-18 sm:py-24 px-6 bg-[#FFFDF7] border-b border-[#EED79B]"
+      >
+        <div className="relative z-10 max-w-[1200px] mx-auto">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#9A650A]">
+              Depoimentos
+            </p>
+            <h2 className="mt-3 font-display text-3xl sm:text-[2.65rem] font-medium leading-[1.1] text-[#3B2608] text-balance">
+              O que diz quem já viveu a experiência
+            </h2>
+            <p className="mt-4 text-[15px] leading-[1.7] text-[#3A2910]">
+              Relatos reais de quem recebeu as sessões presenciais de Thai
+              Massagem e Lomi Lomi.
+            </p>
+          </div>
+
+          <TestimonialsCarousel
+            items={TESTIMONIALS}
+            scope="massagem"
+            theme="amber"
+          />
+        </div>
+      </section>
+
+      {/* 6. Perguntas Frequentes (FAQ) */}
       <section
         id="faq"
         className="relative overflow-hidden py-18 sm:py-24 px-6 bg-[#FFF9ED] border-b border-[#EED394]"

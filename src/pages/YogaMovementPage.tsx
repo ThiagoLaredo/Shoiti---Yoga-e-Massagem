@@ -1,6 +1,7 @@
 import {ArrowLeft, ArrowRight, MessageCircle, PlaySquare} from 'lucide-react';
 import {EnsoDraw} from '../components/EnsoDraw';
 import {ResilientImage} from '../components/ResilientImage';
+import {TestimonialsCarousel} from '../components/TestimonialsCarousel';
 import {
   AOY_ASSETS,
   buildWhatsAppUrl,
@@ -8,6 +9,7 @@ import {
   MOVEMENT_OFFERINGS,
   MOVEMENT_PILLARS,
   RECORDED_PLATFORM_MODULES,
+  TESTIMONIALS,
 } from '../data/studioData';
 import type {AppRoute} from '../lib/seo';
 
@@ -477,7 +479,34 @@ export function YogaMovementPage({
         </div>
       </section>
 
-      {/* 7. Closing Highlight Phrase & Visual Gallery Strip */}
+      {/* 7. Depoimentos exclusivos de Yoga e Movimento */}
+      <section
+        id="depoimentos"
+        className="relative overflow-hidden py-18 sm:py-24 px-6 bg-[#EBF6FA] border-b border-[#B7D8E2]"
+      >
+        <div className="relative z-10 max-w-[1200px] mx-auto">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#1E5868]">
+              Depoimentos
+            </p>
+            <h2 className="mt-3 font-display text-3xl sm:text-[2.65rem] font-medium leading-[1.1] text-[#184754] text-balance">
+              Quem pratica Yoga e Movimento com o Shoiti
+            </h2>
+            <p className="mt-4 text-[15px] leading-[1.7] text-[#223B43]">
+              Relatos de alunas, alunos e professores que acompanham as aulas
+              online e presenciais.
+            </p>
+          </div>
+
+          <TestimonialsCarousel
+            items={TESTIMONIALS}
+            scope="yoga"
+            theme="blue"
+          />
+        </div>
+      </section>
+
+      {/* 8. Closing Highlight Phrase & Visual Gallery Strip */}
       <section className="relative overflow-hidden py-18 sm:py-22 px-6 bg-gradient-to-b from-[#E5F4F8] to-[#CBEBF4] border-b border-[#A5D3E2]">
         <img
           src={AOY_ASSETS.pinceladaArcoFinoClara}

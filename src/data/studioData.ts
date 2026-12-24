@@ -7,14 +7,19 @@ export interface PracticeFormat {
   summary: string;
 }
 
+export type TestimonialCategory = 'yoga' | 'massagem';
+export type TestimonialFormat = 'video' | 'text';
+
 export interface TestimonialItem {
   id: string;
+  category: TestimonialCategory;
+  format: TestimonialFormat;
   name: string;
   role: string;
   quote: string;
-  videoSrc: string;
-  posterSrc: string;
-  durationLabel: string;
+  videoSrc?: string;
+  posterSrc?: string;
+  durationLabel?: string;
 }
 
 export interface ConceptPhoto {
@@ -269,6 +274,8 @@ export const PRACTICE_FORMATS: PracticeFormat[] = [
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'fernanda',
+    category: 'yoga',
+    format: 'video',
     name: 'Fernanda Presotto',
     role: 'Aluna de Yoga on-line · Praticante há 9 anos',
     quote: 'O Shoiti foi um divisor de águas pra mim.',
@@ -278,6 +285,8 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 'lucimar',
+    category: 'yoga',
+    format: 'video',
     name: 'Lucimar',
     role: 'Aluna e professora de Yoga on-line',
     quote: 'Vou voltar agora porque eu evoluí muito.',
@@ -287,6 +296,8 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 'daniele',
+    category: 'yoga',
+    format: 'video',
     name: 'Daniele Sepulveda',
     role: 'Instrutora de Yoga · Aluna on-line',
     quote:
@@ -297,6 +308,8 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 'lilian',
+    category: 'yoga',
+    format: 'video',
     name: 'Lilian',
     role: 'Professora de Yoga · Aluna há 3 anos',
     quote: 'Ele é muito criativo, traz sempre aulas novas, nunca é repetitivo.',
@@ -306,12 +319,32 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 'stefanie',
+    category: 'yoga',
+    format: 'video',
     name: 'Stefanie Ferraz',
     role: 'Professora de Yoga · Aluna on-line',
     quote: 'As aulas são onlines, mas o olhar dele é muito individual.',
     videoSrc: '/depoimentos/Stefanie%20Ferraz.mp4',
     posterSrc: '/depoimentos/posters/stefanie.jpg',
     durationLabel: '0:58',
+  },
+  {
+    id: 'roberta-maria',
+    category: 'massagem',
+    format: 'text',
+    name: 'Roberta Maria',
+    role: 'Cliente de Massagem',
+    quote:
+      'Que experiência surreal! Nunca tinha feito uma massagem que encontrasse e liberasse tantos pontos de dor e que, mesmo sendo no nível hard, me deixasse tão bem, leve e relaxada depois. Meu corpo respondeu super bem, e até o óleo maravilhoso que você usou fez toda a diferença. Saí com uma sensação de bem-estar que vai muito além do físico — parece que você cuidou do corpo, da energia e até da alma! Muito obrigada pelo carinho, pelo cuidado e por essa massagem dos deuses! Você realmente tem mãos abençoadas.',
+  },
+  {
+    id: 'gabriela-viana',
+    category: 'massagem',
+    format: 'text',
+    name: 'Gabriela Viana',
+    role: 'Cliente de Massagem',
+    quote:
+      'A massagem com o Shoiti é sempre uma experiência incrível! Extremamente relaxante e eu acho incrível como sempre une as exatas técnicas que preciso. É um trabalho maravilhoso e muito dedicado, sempre me sinto leve e renovada após as sessões.',
   },
 ];
 
