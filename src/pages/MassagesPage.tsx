@@ -1,10 +1,13 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
+import {createPortal} from 'react-dom';
+import {useReducedMotion} from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
   ChevronDown,
   MessageCircle,
   Play,
+  X,
 } from 'lucide-react';
 import {EnsoDraw} from '../components/EnsoDraw';
 import {ResilientImage} from '../components/ResilientImage';
@@ -28,57 +31,65 @@ function isEmbedUrl(url: string): boolean {
   return /youtube\.com|youtu\.be|vimeo\.com/i.test(url);
 }
 
-function VideoCard({slot}: {slot: MassageVideoSlot}) {
+function VideoCard({
+  slot,
+  onOpen,
+}: {
+  slot: MassageVideoSlot;
+  onOpen: (slot: MassageVideoSlot) => void;
+}) {
   const hasVideo = Boolean(slot.videoUrl && slot.videoUrl.trim().length > 0);
 
   return (
     <figure className="bg-[#FFFDF8] border border-[#EED394] border-t-4 border-t-[#FFBA47] rounded-xl overflow-hidden flex flex-col">
-      <div className="relative aspect-[16/9] w-full bg-[#2A1D0B] overflow-hidden">
-        {hasVideo && slot.videoUrl ? (
-          isEmbedUrl(slot.videoUrl) ? (
-            <iframe
-              src={slot.videoUrl}
-              title={slot.title}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full border-0"
-            />
-          ) : (
-            <video
-              controls
-              preload="none"
-              playsInline
-              poster={slot.poster}
-              className="w-full h-full object-cover"
-            >
-              <source src={slot.videoUrl} />
-              Seu navegador não suporta reprodução de vídeo.
-            </video>
-          )
-        ) : (
-          <>
-            <ResilientImage
-              src={slot.poster}
-              alt={slot.posterAlt}
-              fallbackTitle={slot.title}
-              className="w-full h-full object-cover object-center opacity-85"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#2A1D0B]/85 via-[#2A1D0B]/30 to-[#2A1D0B]/15"
-            />
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[#FFF6E5]">
-              <div className="w-14 h-14 rounded-full bg-[#FFBA47] text-[#2A1D0B] flex items-center justify-center shadow-sm">
-                <Play className="w-6 h-6 ml-0.5" />
-              </div>
-              <p className="mt-3 text-xs font-medium tracking-[0.14em] uppercase text-[#FFF6E5]">
-                Vídeo em produção
-              </p>
+      {hasVideo ? (
+        <button
+          type="button"
+          onClick={() => onOpen(slot)}
+          aria-label={`Assistir vídeo com som: ${slot.title}`}
+          className="group relative aspect-[16/9] w-full bg-[#2A1D0B] overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FFBA47]"
+        >
+          <ResilientImage
+            src={slot.poster}
+            alt={slot.posterAlt}
+            fallbackTitle={slot.title}
+            className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#2A1D0B]/70 via-[#2A1D0B]/20 to-transparent group-hover:via-[#2A1D0B]/30 transition-colors"
+          />
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[#FFF6E5]">
+            <div className="w-15 h-15 rounded-full bg-[#FFBA47] text-[#171A17] flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-105">
+              <Play className="w-6 h-6 ml-0.5 fill-current" />
             </div>
-          </>
-        )}
-      </div>
+            <p className="mt-3 text-xs font-medium tracking-[0.14em] uppercase text-[#FFF6E5]">
+              Assistir com som
+            </p>
+          </div>
+        </button>
+      ) : (
+        <div className="relative aspect-[16/9] w-full bg-[#2A1D0B] overflow-hidden">
+          <ResilientImage
+            src={slot.poster}
+            alt={slot.posterAlt}
+            fallbackTitle={slot.title}
+            className="w-full h-full object-cover object-center opacity-85"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#2A1D0B]/85 via-[#2A1D0B]/30 to-[#2A1D0B]/15"
+          />
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[#FFF6E5]">
+            <div className="w-14 h-14 rounded-full bg-[#FFBA47] text-[#2A1D0B] flex items-center justify-center shadow-sm">
+              <Play className="w-6 h-6 ml-0.5" />
+            </div>
+            <p className="mt-3 text-xs font-medium tracking-[0.14em] uppercase text-[#FFF6E5]">
+              Vídeo em produção
+            </p>
+          </div>
+        </div>
+      )}
 
       <figcaption className="p-6">
         <h3 className="font-display text-xl font-medium text-[#4A3210]">
@@ -92,6 +103,22 @@ function VideoCard({slot}: {slot: MassageVideoSlot}) {
 
 export function MassagesPage({onNavigate, onBookMassage}: MassagesPageProps) {
   const [openFaqId, setOpenFaqId] = useState<string | null>(MASSAGE_FAQS[0].id);
+  const [activeVideo, setActiveVideo] = useState<MassageVideoSlot | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setActiveVideo(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeVideo]);
 
   return (
     <div className="bg-[#FDF3DF] text-[#332514]">
@@ -170,23 +197,37 @@ export function MassagesPage({onNavigate, onBookMassage}: MassagesPageProps) {
             </div>
           </div>
 
-          {/* Asymmetric photo with overlapping black Enso brush circle */}
-          <div className="lg:col-span-5 relative pt-6 sm:pt-0">
-            <EnsoDraw
-              src={AOY_ASSETS.ensoPreto}
-              mode="mount"
-              delay={0.18}
-              duration={1.45}
-              className="absolute -top-10 -left-8 sm:-top-14 sm:-left-14 w-[210px] sm:w-[270px] z-20 opacity-90"
-            />
-            <div className="relative z-10 aspect-[4/5] max-h-[540px] w-full overflow-hidden bg-[#EDD299] shadow-sm">
-              <ResilientImage
-                src={AOY_ASSETS.yogaCloseTouch}
-                alt="Detalhe de presença e toque consciente em ambiente sereno"
-                fallbackTitle="Massagens"
-                priority
-                className="w-full h-full object-cover object-center"
+          {/* Clean 12.9s text-free crossfaded video (4:5 web-optimized) with overlapping black Enso brush circle */}
+          <div className="lg:col-span-5 pt-6 sm:pt-0">
+            <div className="relative w-full max-w-[380px] sm:max-w-[420px] mx-auto lg:ml-auto lg:mr-0">
+              <EnsoDraw
+                src={AOY_ASSETS.ensoPreto}
+                mode="mount"
+                delay={0.18}
+                duration={1.45}
+                className="absolute -top-10 -left-8 sm:-top-14 sm:-left-14 w-[190px] sm:w-[240px] z-20 opacity-90"
               />
+              <div className="relative z-10 aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#2A1D0B] shadow-md">
+                {shouldReduceMotion ? (
+                  <img
+                    src="/videos/lomi_reel27_clean_poster.jpg"
+                    alt="Shoiti conduzindo sessão de massagem Lomi Lomi em ambiente acolhedor"
+                    className="w-full h-full object-cover object-center"
+                  />
+                ) : (
+                  <video
+                    src="/videos/lomi_reel27_clean.mp4"
+                    poster="/videos/lomi_reel27_clean_poster.jpg"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="Vídeo contemplativo sem textos mostrando uma sessão de massagem Lomi Lomi conduzida por Shoiti"
+                    className="w-full h-full object-cover object-center"
+                  />
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -341,14 +382,18 @@ export function MassagesPage({onNavigate, onBookMassage}: MassagesPageProps) {
               Vídeos das experiências
             </h2>
             <p className="mt-4 text-[15px] leading-[1.7] text-[#3A2910]">
-              Espaço reservado para os vídeos profissionais mostrando o ritmo, o
-              ambiente e o cuidado de cada sessão de Thai Massagem e Lomi Lomi.
+              Assista ao vídeo completo com som para sentir o ritmo, o ambiente
+              e o cuidado presentes nas sessões de Thai Massagem e Lomi Lomi.
             </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
             {MASSAGE_VIDEOS.map((slot) => (
-              <VideoCard key={slot.id} slot={slot} />
+              <VideoCard
+                key={slot.id}
+                slot={slot}
+                onOpen={setActiveVideo}
+              />
             ))}
           </div>
         </div>
@@ -488,6 +533,67 @@ export function MassagesPage({onNavigate, onBookMassage}: MassagesPageProps) {
           </div>
         </div>
       </section>
+
+      {/* Video Lightbox Modal with Sound — portaled to body to stay above sticky header */}
+      {activeVideo &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeVideo.title}
+            className="fixed inset-0 z-[70] bg-[#140E05]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            onClick={() => setActiveVideo(null)}
+          >
+            <div
+              className="relative w-full max-w-[420px] bg-[#211708] border border-[#4D3716] rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92svh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="px-5 py-3.5 border-b border-[#3D2B11] flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#FFF6E5] truncate">
+                    {activeVideo.title}
+                  </p>
+                  <p className="text-xs text-[#DFCBA7] truncate">
+                    {activeVideo.subtitle}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  aria-label="Fechar vídeo"
+                  className="w-9 h-9 rounded-full bg-[#36260F] hover:bg-[#4A3516] text-[#FFF6E5] flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFBA47]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="relative bg-black flex-1 flex items-center justify-center overflow-hidden">
+                {activeVideo.videoUrl && isEmbedUrl(activeVideo.videoUrl) ? (
+                  <iframe
+                    src={activeVideo.videoUrl}
+                    title={activeVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full aspect-[16/9] border-0"
+                  />
+                ) : (
+                  <video
+                    key={activeVideo.videoUrl}
+                    src={activeVideo.videoUrl}
+                    poster={activeVideo.poster}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full max-h-[calc(92svh-4.5rem)] object-contain"
+                  >
+                    Seu navegador não suporta reprodução de vídeo.
+                  </video>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

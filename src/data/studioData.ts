@@ -626,17 +626,17 @@ export const MASSAGE_VIDEOS: MassageVideoSlot[] = [
     id: 'video-thai',
     title: 'Thai Massagem na prática',
     subtitle: 'Ritmo, alongamentos passivos e mobilização articular',
-    poster: AOY_ASSETS.yogaSideWater,
-    posterAlt: 'Cena ilustrativa da experiência presencial de Thai Massagem com Shoiti',
-    videoUrl: '',
+    poster: '/videos/lomi_full_poster_thai.jpg',
+    posterAlt: 'Shoiti conduzindo manobra de Thai Massagem nos pés em ambiente acolhedor',
+    videoUrl: '/videos/LOMI_LOMI_full.mp4',
   },
   {
     id: 'video-lomi',
     title: 'Lomi Lomi na prática',
     subtitle: 'Fluxo contínuo inspirado no movimento das ondas',
-    poster: AOY_ASSETS.yogaCloseTouch,
-    posterAlt: 'Cena ilustrativa da experiência presencial de Lomi Lomi com Shoiti',
-    videoUrl: '',
+    poster: '/videos/lomi_full_poster_lomi.jpg',
+    posterAlt: 'Detalhe de toque deslizante em sessão de massagem Lomi Lomi com Shoiti',
+    videoUrl: '/videos/LOMI_LOMI_full.mp4',
   },
 ];
 

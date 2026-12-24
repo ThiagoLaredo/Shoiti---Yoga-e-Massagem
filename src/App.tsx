@@ -534,10 +534,10 @@ export default function App() {
                 className="lg:col-span-7 bg-[#FFFFFF] border border-[#D5DDD0] border-t-4 border-t-[#FFBA47] rounded-xl overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-80 sm:h-[400px] overflow-hidden bg-[#DFE5DC]">
+                  <div className="h-80 sm:h-[400px] overflow-hidden bg-[#2A1D0B]">
                     <ResilientImage
-                      src={AOY_ASSETS.yogaCloseTouch}
-                      alt="Detalhe de extensão e presença corporal"
+                      src="/videos/lomi_full_poster_lomi.jpg"
+                      alt="Detalhe de toque deslizante em sessão presencial de massagem Lomi Lomi com Shoiti"
                       fallbackTitle="Massagem"
                       className="w-full h-full object-cover object-center"
                     />
