@@ -156,10 +156,10 @@ export function ParallaxHero({onYogaClick, onMassageClick}: ParallaxHeroProps) {
               </h1>
 
               <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[#EBF0E8]/90 max-w-xl">
-                Práticas de corpo e presença para o seu ritmo: aulas de yoga
-                online particular (1:1) e presencial em grupo — com especialidade
-                em arm balances e invertidas — além de sessões presenciais de
-                Thai Massagem e Lomi Lomi.
+                Práticas que integram Yoga, Animal Flow, Calistenia e Cultura do
+                Movimento para desenvolver força, mobilidade, equilíbrio,
+                consciência e liberdade corporal — além de sessões presenciais
+                de Thai Massagem e Lomi Lomi.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-3.5 sm:gap-4">

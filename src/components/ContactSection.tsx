@@ -33,7 +33,7 @@ function ContactScrollEnso({
 
   return (
     <motion.img
-      src={AOY_ASSETS.ensoAmarelo}
+      src={AOY_ASSETS.ensoGrafite}
       alt=""
       aria-hidden="true"
       loading="lazy"
@@ -46,7 +46,7 @@ function ContactScrollEnso({
               WebkitMaskImage: maskImage,
             }
       }
-      className="pointer-events-none select-none absolute left-[19.17%] top-[15%] w-[51.67%] h-auto object-contain opacity-95 transform-gpu will-change-[mask-image] z-10"
+      className="pointer-events-none select-none absolute left-[19.17%] top-[15%] w-[51.67%] h-auto object-contain opacity-80 mix-blend-multiply transform-gpu will-change-[mask-image] z-10"
     />
   );
 }

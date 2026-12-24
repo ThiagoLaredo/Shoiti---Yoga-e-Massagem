@@ -312,20 +312,23 @@ export default function App() {
                   Biografia
                 </p>
                 <h2 className="mt-3 font-display text-4xl sm:text-[2.75rem] font-normal leading-[1.12] text-[#171A17] text-balance">
-                  Shoiti · Yoga e Massagem
+                  Shoiti · Yoga, Movimento e Massagem
                 </h2>
 
                 <div className="mt-6 space-y-4 text-[15px] leading-[1.75] text-[#454C44]">
                   <p>
-                    Conduzo práticas de yoga para desenvolver mobilidade, força,
-                    respiração e consciência corporal no seu ritmo — em aulas
-                    particulares online (1:1) e em aulas presenciais em grupo.
+                    Conduzo práticas que integram Yoga, Animal Flow, Calistenia
+                    e Cultura do Movimento para desenvolver força, mobilidade,
+                    equilíbrio, consciência e liberdade corporal no seu ritmo —
+                    em aulas particulares online (1:1), turmas presenciais em
+                    grupo, workshops e formações.
                   </p>
                   <p>
                     Tenho como especialidade arm balances e invertidas, guiando
                     quem deseja avançar nessas posturas com técnica e segurança.
                     No presencial, também atuo com massagem integrando Thai
-                    Massagem e Lomi Lomi para devolver espaço ao corpo.
+                    Massagem e Lomi Lomi para devolver presença e espaço ao
+                    corpo.
                   </p>
                 </div>
               </div>
@@ -470,17 +473,17 @@ export default function App() {
             </div>
 
             <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              {/* 01. Aulas de Yoga (Online 1:1 e Presencial em Grupo) — Azul Movimento */}
+              {/* 01. Yoga & Movimento (Integração de 4 linguagens — Azul Movimento) */}
               <article
                 id="pratica-yoga"
-                className="lg:col-span-5 bg-[#FFFFFF] border border-[#D5DDD0] border-t-4 border-t-[#70C3DC] rounded-xl overflow-hidden flex flex-col justify-between"
+                className="lg:col-span-6 bg-[#FFFFFF] border border-[#D5DDD0] border-t-4 border-t-[#70C3DC] rounded-xl overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="h-80 sm:h-[400px] overflow-hidden bg-[#DFE5DC]">
                     <ResilientImage
                       src={AOY_ASSETS.yogaOutdoor}
                       alt="Shoiti em postura de força e presença ao ar livre"
-                      fallbackTitle="Aulas de Yoga"
+                      fallbackTitle="Yoga & Movimento"
                       className="w-full h-full object-cover object-[50%_70%]"
                     />
                   </div>
@@ -488,7 +491,7 @@ export default function App() {
                   <div className="p-8">
                     <span className="inline-flex items-center gap-2.5 text-xs font-medium text-[#565E55]">
                       <span aria-hidden="true" className="w-5 h-0.5 bg-[#70C3DC]" />
-                      <span>01 · Online Particular 1:1 · Presencial em Grupo</span>
+                      <span>01 · Online 1:1 · Presencial em Grupo · Pipa</span>
                     </span>
 
                     <h3 className="mt-4 font-display text-3xl font-normal text-[#171A17]">
@@ -496,34 +499,73 @@ export default function App() {
                     </h3>
 
                     <p className="mt-4 text-[15px] leading-[1.7] text-[#454C44]">
-                      Aulas particulares online ao vivo ou turmas presenciais em
-                      grupo. Prática completa voltada a mobilidade, força e
-                      presença — com especialidade em arm balances e invertidas.
+                      Meu trabalho integra <strong>Yoga</strong>,{' '}
+                      <strong>Animal Flow</strong>, <strong>Calistenia</strong>{' '}
+                      e <strong>Cultura do Movimento</strong> para desenvolver
+                      força, mobilidade, equilíbrio, consciência e liberdade
+                      corporal — do iniciante aos arm balances e invertidas.
                     </p>
 
-                    <ul className="mt-6 pt-6 border-t border-[#D5DDD0] space-y-2 text-sm text-[#454C44]">
-                      <li>· Online particular (1:1) e presencial em grupo</li>
-                      <li>· Prática integral adaptada a cada nível</li>
-                      <li>· Especialidade técnica em arm balances e invertidas</li>
-                    </ul>
+                    <div className="mt-6 pt-6 border-t border-[#D5DDD0] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                      <div className="space-y-1">
+                        <h4 className="font-display text-lg font-medium text-[#171A17]">
+                          Yoga
+                        </h4>
+                        <p className="text-xs leading-[1.6] text-[#454C44]">
+                          Respiração, presença e alinhamento funcional
+                        </p>
+                      </div>
+                      <div className="space-y-1">
+                        <h4 className="font-display text-lg font-medium text-[#171A17]">
+                          Animal Flow
+                        </h4>
+                        <p className="text-xs leading-[1.6] text-[#454C44]">
+                          Fluidez, coordenação e mobilidade no solo
+                        </p>
+                      </div>
+                      <div className="space-y-1">
+                        <h4 className="font-display text-lg font-medium text-[#171A17]">
+                          Calistenia
+                        </h4>
+                        <p className="text-xs leading-[1.6] text-[#454C44]">
+                          Força progressiva com o peso do corpo
+                        </p>
+                      </div>
+                      <div className="space-y-1">
+                        <h4 className="font-display text-lg font-medium text-[#171A17]">
+                          Cultura do Movimento
+                        </h4>
+                        <p className="text-xs leading-[1.6] text-[#454C44]">
+                          Repertório, ritmo e autonomia corporal
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="mt-6 pt-5 border-t border-[#D5DDD0] text-xs font-medium tracking-[0.04em] text-[#171A17]">
+                      <span className="uppercase tracking-[0.12em] text-[#565E55] mr-2">
+                        Pilares:
+                      </span>
+                      Força · Mobilidade · Equilíbrio · Consciência · Liberdade
+                      corporal
+                    </p>
                   </div>
                 </div>
 
-                <div className="px-8 pb-8 pt-2 flex flex-col gap-3">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/yoga-e-movimento')}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#171A17] bg-[#70C3DC] hover:bg-[#5AB2CE] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#70C3DC]"
-                  >
-                    <span>Explorar Yoga e Movimento</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                <div className="px-8 pb-8 pt-4 border-t border-[#D5DDD0] flex flex-wrap items-center justify-between gap-4 bg-[#FFFFFF]">
                   <button
                     type="button"
                     onClick={() => handleSelectModalityAndScroll('yoga')}
-                    className="w-full text-center text-xs font-medium text-[#454C44] hover:text-[#171A17] underline underline-offset-4 decoration-[#70C3DC] transition-colors py-1"
+                    className="text-xs font-medium text-[#454C44] hover:text-[#171A17] underline underline-offset-4 decoration-[#70C3DC] transition-colors py-1"
                   >
                     Agendar aula agora
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/yoga-e-movimento')}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#171A17] bg-[#70C3DC] hover:bg-[#5AB2CE] rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#70C3DC]"
+                  >
+                    <span>Explorar Yoga e Movimento</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </article>
@@ -531,7 +573,7 @@ export default function App() {
               {/* 02. Massagem (Thai Massagem + Lomi Lomi — Dourado) */}
               <article
                 id="pratica-massagens"
-                className="lg:col-span-7 bg-[#FFFFFF] border border-[#D5DDD0] border-t-4 border-t-[#FFBA47] rounded-xl overflow-hidden flex flex-col justify-between"
+                className="lg:col-span-6 bg-[#FFFFFF] border border-[#D5DDD0] border-t-4 border-t-[#FFBA47] rounded-xl overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="h-80 sm:h-[400px] overflow-hidden bg-[#2A1D0B]">
