@@ -105,14 +105,6 @@ export function MassagesPage({onNavigate, onBookMassage}: MassagesPageProps) {
           decoding="async"
           className="pointer-events-none select-none absolute -top-12 -left-20 w-[560px] sm:w-[760px] max-w-none opacity-40 rotate-6"
         />
-        <img
-          src={AOY_ASSETS.ondasFluxoAmarelo}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none select-none absolute -bottom-16 -right-24 w-[520px] sm:w-[760px] max-w-none opacity-[0.42]"
-        />
 
         <div className="relative z-10 max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-5 sm:space-y-6">
@@ -202,14 +194,6 @@ export function MassagesPage({onNavigate, onBookMassage}: MassagesPageProps) {
 
       {/* 2. Highlight Phrase Break (Editorial rhythm paired with Yoga page) */}
       <section className="relative overflow-hidden bg-[#FFEAAC] py-14 sm:py-20 px-6 border-b border-[#EAC76B]">
-        <img
-          src={AOY_ASSETS.pinceladaOndaSPreta}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none select-none absolute -bottom-6 -left-16 w-[360px] sm:w-[540px] opacity-[0.07] -rotate-2"
-        />
         <img
           src={AOY_ASSETS.pinceladaManchaMontanhaClara}
           alt=""
@@ -450,14 +434,6 @@ export function MassagesPage({onNavigate, onBookMassage}: MassagesPageProps) {
           loading="lazy"
           decoding="async"
           className="pointer-events-none select-none absolute -top-16 -left-20 w-[480px] max-w-none opacity-[0.05] rotate-12"
-        />
-        <img
-          src={AOY_ASSETS.ondasFluxoAmarelo}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none select-none absolute -bottom-16 -right-24 w-[720px] max-w-none opacity-[0.09]"
         />
 
         <div className="relative z-10 max-w-[1200px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">

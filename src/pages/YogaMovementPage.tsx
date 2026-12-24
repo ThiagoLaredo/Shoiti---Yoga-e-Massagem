@@ -55,14 +55,6 @@ export function YogaMovementPage({
           decoding="async"
           className="pointer-events-none select-none absolute -top-10 -left-24 w-[560px] sm:w-[780px] max-w-none opacity-45 -rotate-3"
         />
-        <img
-          src={AOY_ASSETS.ondasFluxoAzul}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none select-none absolute -bottom-16 -right-24 w-[520px] sm:w-[760px] max-w-none opacity-[0.35]"
-        />
 
         <div className="relative z-10 max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-5 sm:space-y-6">
@@ -197,14 +189,6 @@ export function YogaMovementPage({
 
       {/* 3. A Integração das Quatro Disciplinas */}
       <section className="relative overflow-hidden py-16 sm:py-22 px-6 bg-[#EFF8FB] border-b border-[#BBDCE6]">
-        <img
-          src={AOY_ASSETS.ondasFluxoAzul}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none select-none absolute -top-20 -right-28 w-[640px] max-w-none opacity-[0.16]"
-        />
         <img
           src={AOY_ASSETS.pinceladaManchaMontanhaClara}
           alt=""
@@ -502,14 +486,6 @@ export function YogaMovementPage({
           loading="lazy"
           decoding="async"
           className="pointer-events-none select-none absolute top-12 -right-20 w-[620px] max-w-none opacity-45 -rotate-6"
-        />
-        <img
-          src={AOY_ASSETS.ondasFluxoAzul}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none select-none absolute -bottom-24 -left-24 w-[620px] max-w-none opacity-[0.22]"
         />
 
         <div className="relative z-10 max-w-[1200px] mx-auto">
